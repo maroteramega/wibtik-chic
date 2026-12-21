@@ -987,6 +987,91 @@ a{color:var(--c-accent)}
 #aiFab .aidot{background:var(--c-accent);box-shadow:none}
 @keyframes aipulse{0%{box-shadow:0 0 0 0 rgba(156,140,255,.5)}70%{box-shadow:0 0 0 8px rgba(156,140,255,0)}100%{box-shadow:0 0 0 0 rgba(156,140,255,0)}}
 
+/* ============================================================
+   Interaction pass (Dec 21, 19:0x): rows read as things you press.
+   Presentation only — same markup hooks, same JS, same copy.
+   ============================================================ */
+
+/* ---------- service rows: an obvious, generous target ---------- */
+#svcGrid .svc{position:relative;grid-template-columns:46px minmax(0,1fr) 58px;gap:18px;
+  cursor:pointer;overflow:hidden;border-radius:14px;border-bottom-color:var(--c-line-2);
+  transition:background .18s,transform .16s,border-color .18s,box-shadow .18s}
+#svcGrid .svc::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:2px;height:0;
+  background:var(--c-accent);border-radius:2px;transform:translateY(-50%);transition:height .22s ease}
+#svcGrid .svc:hover{background:rgba(255,255,255,.035);transform:translateY(-1px);border-bottom-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#svcGrid .svc:hover::before{height:62%}
+#svcGrid .svc:active{background:rgba(156,140,255,.13);transform:scale(.995);box-shadow:inset 0 0 0 1px rgba(156,140,255,.4)}
+#svcGrid .svc:focus-visible{outline:2px solid var(--c-accent);outline-offset:-2px}
+#svcGrid .svc .go{width:46px;height:46px;border-radius:999px;border:1px solid var(--c-line);
+  display:grid;place-items:center;font-size:17px;color:var(--c-ink-2);justify-self:end;
+  transition:background .18s,border-color .18s,color .18s,transform .2s cubic-bezier(.2,.7,.2,1)}
+#svcGrid .svc:hover .go{background:var(--c-accent);border-color:var(--c-accent);color:#0A0810;transform:translateX(-5px)}
+#svcGrid .svc:active .go{transform:translateX(-9px) scale(.94)}
+#svcGrid .svc:hover h3{color:#fff}
+
+/* ---------- work rows: same language ---------- */
+#home .wrow{position:relative;border-radius:14px;cursor:pointer;
+  transition:background .18s,transform .16s,box-shadow .18s}
+#home .wrow::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:2px;height:0;
+  background:var(--c-accent);border-radius:2px;transform:translateY(-50%);transition:height .22s ease}
+#home .wrow:hover{background:rgba(255,255,255,.035);transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#home .wrow:hover::before{height:62%}
+#home .wrow:active{background:rgba(156,140,255,.13);transform:scale(.995)}
+#home .wrow:focus-visible{outline:2px solid var(--c-accent);outline-offset:-2px}
+#home .wrow .wgo{width:46px;height:46px;border-radius:999px;border:1px solid var(--c-line);
+  display:grid;place-items:center;font-size:15px;color:var(--c-ink-2);justify-self:end;
+  transition:background .18s,border-color .18s,color .18s,transform .2s}
+#home .wrow:hover .wgo{background:var(--c-accent);border-color:var(--c-accent);color:#0A0810;transform:translate(-4px,-4px)}
+#home .wrow:active .wgo{transform:translate(-7px,-7px) scale(.94)}
+#home .wrow:hover .mono{color:var(--c-accent);border-color:rgba(156,140,255,.5)}
+.works2 li{list-style:none}
+
+/* ---------- every button: hover lift + a real pressed state ---------- */
+.btn{cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-main:hover{box-shadow:0 8px 24px rgba(255,255,255,.10)}
+.btn-line:hover,.btn-ghost:hover{background:rgba(255,255,255,.05)}
+
+/* ---------- nav + referral: same affordance ---------- */
+.navdesk button{border-radius:8px;padding:6px 10px;transition:color .16s,background .16s}
+.navdesk button:hover{background:rgba(255,255,255,.06);color:var(--c-ink)}
+#home .refcard{border-radius:12px;cursor:pointer;transition:background .18s,box-shadow .18s}
+#home .refcard:hover{background:rgba(255,255,255,.035)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#home .refcard:active{background:rgba(156,140,255,.12)!important}
+#home .refcard .rgo{width:34px;height:34px;border-radius:999px;border:1px solid var(--c-line);display:grid;place-items:center;
+  font-size:13px;transition:background .18s,color .18s,border-color .18s,transform .18s}
+#home .refcard:hover .rgo{background:var(--c-accent);border-color:var(--c-accent);color:#0A0810;transform:translateX(-4px)}
+
+/* ---------- contact pills ---------- */
+.contact2 .cbtn{transition:border-color .16s,color .16s,background .16s,transform .16s}
+.contact2 .cbtn:hover{transform:translateY(-1px)}
+.contact2 .cbtn:active{transform:translateY(1px) scale(.99);background:rgba(156,140,255,.10)}
+
+/* ---------- screens enter instead of snapping ---------- */
+@keyframes wtScreenIn{from{opacity:0;transform:translateY(16px) scale(.993)}to{opacity:1;transform:none}}
+@keyframes wtPanelIn{from{opacity:0;transform:translateX(26px) scale(.995)}to{opacity:1;transform:none}}
+.screen.on{animation:wtScreenIn .34s cubic-bezier(.22,.75,.25,1)}
+#service.on{animation:wtPanelIn .4s cubic-bezier(.22,.75,.25,1)}
+#auth.on{animation:wtScreenIn .3s cubic-bezier(.22,.75,.25,1)}
+@media (prefers-reduced-motion: reduce){
+  .screen.on,#service.on,#auth.on{animation:none}
+  #svcGrid .svc:hover,#home .wrow:hover,.btn:hover{transform:none}
+}
+
+/* ---------- phones ---------- */
+@media(max-width:860px){
+  #svcGrid .svc{grid-template-columns:26px minmax(0,1fr) 46px;gap:12px;padding:15px 4px}
+  #svcGrid .svc .go{width:40px;height:40px;font-size:15px}
+  #svcGrid .svc:hover{background:none;transform:none;box-shadow:none}
+  #svcGrid .svc:active{background:rgba(156,140,255,.13)}
+  #home .wrow{grid-template-columns:40px minmax(0,1fr) 42px;gap:12px;padding:14px 4px}
+  #home .wrow .wgo{width:38px;height:38px;font-size:13px}
+  #home .wrow:hover{background:none;transform:none;box-shadow:none}
+  #home .wrow:active{background:rgba(156,140,255,.13)}
+}
+
 </style>
 </head>
 <body>
